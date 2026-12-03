@@ -165,3 +165,57 @@
     html { scroll-behavior: auto; }
     .btn, .contact-list strong { transition: none; }
   }
+
+
+/* IMAGE LIGHTBOX */
+.project-img {
+  cursor: zoom-in;
+}
+
+.project-img img {
+  transition: transform 0.3s ease;
+}
+
+.project-img:hover img {
+  transform: scale(1.04);
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 24px;
+  cursor: zoom-out;
+  animation: lightboxFade 0.2s ease;
+}
+
+.image-lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: default;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 38px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@keyframes lightboxFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
